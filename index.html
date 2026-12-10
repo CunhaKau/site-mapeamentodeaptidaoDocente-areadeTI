@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mapeamento de Competências Docentes — Área de TI</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Cabeçalho Institucional (Oculto na impressão do PDF) -->
+  <header class="site-header no-print">
+    <div class="container header-content">
+      <div class="brand">
+        <div class="inst-badge">
+          <span class="inst-dot"></span>
+          <span>Gestão Docente • Educação Profissional em TI</span>
+        </div>
+        <h1>Mapeamento de Aptidão Docente — Área de TI</h1>
+        <p class="subtitle">Selecione os cursos e títulos que você está apto(a) a ministrar em cada aba e gere o <strong>PDF oficial de resumo</strong> para a coordenação.</p>
+      </div>
+      <div class="header-actions">
+        <button id="btn-header-pdf" class="btn-header-pdf">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2">
+            <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"></path>
+            <polyline points="14 2 14 8 20 8"></polyline>
+            <line x1="16" y1="13" x2="8" y2="13"></line>
+            <line x1="16" y1="17" x2="8" y2="17"></line>
+            <polyline points="10 9 9 9 8 9"></polyline>
+          </svg>
+          <span>Visualizar & Gerar PDF</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Identificação do Docente -->
+  <section class="teacher-bar no-print">
+    <div class="container teacher-grid">
+      <div class="input-field">
+        <label for="teacher-name">Nome completo do(a) Docente *</label>
+        <input type="text" id="teacher-name" placeholder="Ex: Prof. Ana Claudia" />
+      </div>
+      <div class="input-field">
+        <label for="teacher-unit">Unidade / Campus</label>
+        <input type="text" id="teacher-unit" placeholder="Ex: Unidade Largo Treze" />
+      </div>
+      <div class="input-field">
+        <label for="teacher-area-main">Área Principal de Formação</label>
+        <input type="text" id="teacher-area-main" placeholder="Ex: Desenvolvimento Web, Cloud e Banco de Dados" />
+      </div>
+      <div class="input-field">
+        <label for="teacher-shift">Disponibilidade de Turnos</label>
+        <select id="teacher-shift">
+          <option value="Manhã, Tarde e Noite">Manhã, Tarde e Noite</option>
+          <option value="Manhã e Tarde">Manhã e Tarde</option>
+          <option value="Tarde e Noite">Tarde e Noite</option>
+          <option value="Manhã">Somente Manhã</option>
+          <option value="Tarde">Somente Tarde</option>
+          <option value="Noite">Somente Noite</option>
+          <option value="Sábados">Sábados / Específico</option>
+        </select>
+      </div>
+    </div>
+  </section>
+
+  <!-- Navegação por Abas -->
+  <nav class="tabs-bar no-print" aria-label="Abas de Tecnologia">
+    <div class="container">
+      <div class="tabs-list" id="tabs-container" role="tablist"></div>
+    </div>
+  </nav>
+
+  <!-- Barra de Busca e Ações Rápidas da Aba -->
+  <section class="controls-section no-print">
+    <div class="container controls-grid">
+      <div class="search-box">
+        <svg class="icon-search" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="search-input" placeholder="Filtrar cursos nesta aba ou em todas (ex: Python, AWS, CCNA, Power BI)..." />
+        <button id="clear-search" class="clear-btn" title="Limpar busca" hidden>&times;</button>
+      </div>
+
+      <div class="filter-group">
+        <label for="level-filter">Nível:</label>
+        <select id="level-filter">
+          <option value="all">Todos</option>
+          <option value="livre">Cursos Livres</option>
+          <option value="formacao">Formações</option>
+          <option value="tecnico">Cursos Técnicos</option>
+          <option value="certificacao">Certificações</option>
+        </select>
+      </div>
+
+      <div class="view-toggle">
+        <button id="btn-view-area" class="toggle-btn active">Aba Atual</button>
+        <button id="btn-view-all" class="toggle-btn">Todas as Abas</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Conteúdo de Seleção de Cursos -->
+  <main class="container main-content no-print">
+    <section class="area-banner" id="area-banner"></section>
+    <div id="tracks-container" class="tracks-wrapper"></div>
+  </main>
+
+  <!-- Rodapé Institucional / Créditos -->
+  <footer class="site-footer no-print">
+    <div class="container">
+      <p>
+        Desenvolvido por <strong>Ana Claudia (Kau Cunha)</strong> •
+        <a href="https://www.linkedin.com/in/kaucunha/" target="_blank" rel="noopener noreferrer">
+          linkedin.com/in/kaucunha
+        </a>
+      </p>
+    </div>
+  </footer>
+
+  <!-- Barra Inferior Fixa de Resumo e Geração de PDF -->
+  <div class="bottom-bar no-print">
+    <div class="container bottom-bar-inner">
+      <div class="bottom-stats">
+        <div class="b-stat">
+          <strong id="stat-tabs-count">0</strong>
+          <span>Abas marcadas</span>
+        </div>
+        <div class="b-divider"></div>
+        <div class="b-stat">
+          <strong id="stat-courses-count">0</strong>
+          <span>Cursos aptos</span>
+        </div>
+        <div class="b-divider"></div>
+        <div class="b-stat">
+          <strong id="stat-hours-count">0h</strong>
+          <span>Carga horária mapeada</span>
+        </div>
+      </div>
+
+      <div class="bottom-actions">
+        <button id="btn-clear-all" class="btn-outline-light">Limpar Tudo</button>
+        <button id="btn-open-modal" class="btn-cta-pdf">Finalizar & Gerar PDF de Resumo</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal de Pré-visualização e Impressão do PDF -->
+  <div class="modal-backdrop" id="pdf-modal-backdrop" hidden>
+    <div class="pdf-modal" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <div class="modal-toolbar no-print">
+        <div>
+          <h2 id="modal-title">Pré-visualização do Documento PDF</h2>
+          <p>Confira as abas e os cursos selecionados antes de salvar em PDF.</p>
+        </div>
+        <div class="modal-toolbar-actions">
+          <button id="btn-close-modal" class="btn-secondary">Voltar e Editar</button>
+          <button id="btn-print-pdf" class="btn-primary">
+            🖨️ Salvar / Imprimir PDF
+          </button>
+        </div>
+      </div>
+
+      <div class="modal-scroll-area">
+        <!-- Folha A4 que será exportada para PDF -->
+        <div class="pdf-sheet" id="pdf-sheet">
+          <div class="pdf-header">
+            <div class="pdf-brand">
+              <span class="pdf-inst">EDUCAÇÃO PROFISSIONAL • TECNOLOGIA DA INFORMAÇÃO</span>
+              <h1>Mapeamento de Competências e Aptidão Docente — TI</h1>
+              <p>Relatório de disponibilidade técnica por eixo/aba do Itinerário Formativo de Tecnologia da Informação</p>
+            </div>
+            <div class="pdf-date-box">
+              <span>Data de Emissão</span>
+              <strong id="pdf-date">--/--/----</strong>
+            </div>
+          </div>
+
+          <div class="pdf-teacher-card">
+            <div class="pdf-field">
+              <span>Docente:</span>
+              <strong id="pdf-out-name">Não informado</strong>
+            </div>
+            <div class="pdf-field">
+              <span>Unidade / Campus:</span>
+              <strong id="pdf-out-unit">Não informada</strong>
+            </div>
+            <div class="pdf-field">
+              <span>Formação / Especialidade:</span>
+              <strong id="pdf-out-area">Não informada</strong>
+            </div>
+            <div class="pdf-field">
+              <span>Disponibilidade:</span>
+              <strong id="pdf-out-shift">—</strong>
+            </div>
+          </div>
+
+          <div class="pdf-kpi-row">
+            <div class="pdf-kpi">
+              <strong id="pdf-kpi-tabs">0</strong>
+              <span>Abas / Eixos de Atuação</span>
+            </div>
+            <div class="pdf-kpi">
+              <strong id="pdf-kpi-courses">0</strong>
+              <span>Cursos Aptos a Ministrar</span>
+            </div>
+            <div class="pdf-kpi">
+              <strong id="pdf-kpi-hours">0h</strong>
+              <span>Soma das Cargas Horárias</span>
+            </div>
+          </div>
+
+          <!-- Lista agrupada por Aba (ex: Aplicativos, Infraestrutura...) -->
+          <div id="pdf-grouped-content" class="pdf-grouped-content"></div>
+
+          <!-- Observações opcionais do docente -->
+          <div class="pdf-notes-box">
+            <label for="teacher-notes" class="no-print">Observações adicionais (opcional — aparecerá no PDF):</label>
+            <textarea id="teacher-notes" class="no-print" rows="2" placeholder="Ex: Possuo certificações AWS Cloud Practitioner e Cisco CCNA ativas; preferência por turmas práticas em laboratório."></textarea>
+            <div id="pdf-notes-print" class="pdf-notes-print"></div>
+          </div>
+
+          <div class="pdf-footer">
+            <div class="signature-line">
+              <span>Assinatura do(a) Docente</span>
+            </div>
+            <div class="signature-line">
+              <span>Ciência da Coordenação / Educação Profissional</span>
+            </div>
+          </div>
+
+          <div class="pdf-dev-credit">
+            Desenvolvido por Ana Claudia (Kau Cunha) • https://www.linkedin.com/in/kaucunha/
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
